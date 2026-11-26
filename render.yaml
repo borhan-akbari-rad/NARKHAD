@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: narkhad-market
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: narkhad-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: NARKHAD_ADMIN_USER
+        sync: false
+      - key: NARKHAD_ADMIN_PASSWORD
+        sync: false
+      - key: NARKHAD_SECRET
+        generateValue: true
+      - key: REFRESH_SECONDS
+        value: "300"
